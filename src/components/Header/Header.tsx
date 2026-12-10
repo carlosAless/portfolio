@@ -2,7 +2,7 @@ export const Header = () => {
   return (
     <header className="text-white relative w-full min-h-screen flex flex-col lg:flex-row items-center justify-between gap-16">
       <div className="min-w-0 w-full  flex-1 max-w-xl text-center lg:text-left">
-        <h1 className="min-w-0 text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+        <h1 className="min-w-0 break-words text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
           Desenvolvedor na World Wide
           <span className="text-yellow-400">{" {Web}"}</span>
         </h1>

@@ -71,7 +71,7 @@ export const Stacks = () => {
       </h2>
 
       <div
-        className="relative mt-12  flex w-[calc(100vw-7px)] min-w-0 overflow-x-hidden left-1/2 right-1/2 -mx-[50vw]"
+        className="relative mt-12 flex w-full min-w-0 overflow-x-hidden"
         style={{
           maskImage:
             "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",

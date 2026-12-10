@@ -1,6 +1,8 @@
 import type { ReactElement } from "react";
 import miniaturaJatahyMobi from "../../assets/miniaturajatahymobi.png";
-
+import primetecnologiajatai from "../../assets/miniaturaprimetecnologiajatai.png";
+import miniaturaportfolio from "../../assets/miniaturaportfolio.png";
+import smctImage from "../../assets/SMTC.png";
 type ProjectType = "publico" | "privado";
 
 interface Project {
@@ -8,6 +10,7 @@ interface Project {
   name: string;
   description: string;
   acess: string;
+  repository?: string;
   type: ProjectType;
   stack?: string[];
 }
@@ -22,6 +25,33 @@ export const Projects = (): ReactElement => {
         "Landing page desenvolvida para uma empresa de mobilidade urbana. A solução foi feita tendo responsividade, apresentação dos serviços e com SEO para pesquisas.",
       type: "privado",
       stack: ["ReactJS", "TailwindCSS", "TypeScript"],
+    },
+    {
+      image: primetecnologiajatai,
+      name: "Prime Tecnologia Jataí",
+      acess: "https://www.primetecnologiajatai.com.br",
+      description: "Landing page desenvolvida para a Prime Tecnologia.",
+      type: "privado",
+      stack: ["ReactJS", "TailwindCSS", "TypeScript"],
+    },
+    {
+      image: miniaturaportfolio,
+      name: "Portfolio",
+      acess: "https://www.jatahymobi.com.br",
+      repository: "https://github.com/carlosAless/portifolio",
+      description: "SPA desenvolvida para apresentar os meus trabalhos.",
+      type: "publico",
+      stack: ["ReactJS", "TailwindCSS", "TypeScript"],
+    },
+    {
+      image: smctImage,
+      name: "SMCT",
+      acess: "https://smct-kappa.vercel.app/",
+      repository: "https://github.com/carlosAless/SMCT",
+      description:
+        "Sistema Municipal de Credenciamento de Trânsito para gestão de usuários e informações, com autenticação e persistência de dados.",
+      type: "publico",
+      stack: ["React", "Node.js", "TypeScript", "PostgreSQL"],
     },
   ];
 
@@ -41,11 +71,17 @@ export const Projects = (): ReactElement => {
         </p>
       </div>
 
-      <div className="flex flex-row gap-8">
+      <div className="grid w-full max-w-6xl grid-cols-1 justify-items-center gap-8 px-6 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((project) => (
           <article
             key={project.name}
             className="
+              flex
+              h-full
+              min-h-[550px]
+              w-full
+              max-w-[500px]
+              flex-col
               overflow-hidden
               group
               rounded-2xl
@@ -53,11 +89,9 @@ export const Projects = (): ReactElement => {
               border-[#30363d]
               bg-[#090A0B]
               shadow-xl
-             max-w-[500px]
-             h-[550px]
             "
           >
-            <div className="relative aspect-video overflow-hidden">
+            <div className="relative aspect-video shrink-0 overflow-hidden">
               <img
                 src={project.image}
                 title={project.name}
@@ -97,17 +131,17 @@ export const Projects = (): ReactElement => {
               )}
             </div>
 
-            <div className="p-6">
-              <h3 className="text-xl font-semibold text-white">
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="min-h-14 line-clamp-2 text-xl font-semibold text-white">
                 {project.name}
               </h3>
 
-              <p className="mt-3 min-h-[72px] text-sm leading-6 text-gray-400">
+              <p className="mt-3 h-[72px] line-clamp-3 text-sm leading-6 text-gray-400">
                 {project.description}
               </p>
 
               {project.stack && (
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap content-start gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
@@ -129,18 +163,20 @@ export const Projects = (): ReactElement => {
                 </div>
               )}
 
-              <div className="mt-6">
+              <div className="mt-auto flex gap-3 pt-6">
                 <a
                   href={project.acess}
                   target="_blank"
                   rel="noreferrer"
                   className="
                     inline-flex
-                    w-full
+                    flex-1
                     items-center
                     justify-center
                     gap-2
                     rounded-lg
+                    border
+                    border-transparent
                     bg-blue-600
                     px-4
                     py-3
@@ -159,6 +195,38 @@ export const Projects = (): ReactElement => {
                 >
                   Ver projeto
                 </a>
+                {project.repository && (
+                  <a
+                    href={project.repository}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="
+                      inline-flex
+                      flex-1
+                      items-center
+                      justify-center
+                      gap-2
+                      rounded-lg
+                      border
+                      border-[#30363d]
+                      px-4
+                      py-3
+                      text-sm
+                      font-semibold
+                      text-gray-200
+                      transition-colors
+                      duration-200
+                      hover:bg-[#15181b]
+                      focus:outline-none
+                      focus:ring-2
+                      focus:ring-blue-500
+                      focus:ring-offset-2
+                      focus:ring-offset-[#090A0B]
+                    "
+                  >
+                    Ver código
+                  </a>
+                )}
               </div>
             </div>
           </article>
