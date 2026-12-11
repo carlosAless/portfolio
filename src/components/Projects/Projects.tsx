@@ -37,7 +37,7 @@ export const Projects = (): ReactElement => {
     {
       image: miniaturaportfolio,
       name: "Portfolio",
-      acess: "https://www.jatahymobi.com.br",
+      acess: "https://portfolio-sandy-sigma-y2h4locrxa.vercel.app/",
       repository: "https://github.com/carlosAless/portifolio",
       description: "SPA desenvolvida para apresentar os meus trabalhos.",
       type: "publico",
